@@ -11,17 +11,17 @@ This guide will help you deploy the HackMate Spring Boot backend on Render.com.
 ## 🔧 Render Configuration
 
 ### **Language & Runtime**
-- **Language**: `Java`
-- **Runtime**: `Java 17` (or `Java 11` if using older version)
+- **Language**: `Docker`
+- **Dockerfile**: Located in `backend/Dockerfile`
 
 ### **Build Command**
 ```bash
-./mvnw clean package -DskipTests
+# Render will automatically build using Dockerfile
 ```
 
 ### **Start Command**
 ```bash
-java -Dserver.port=$PORT -jar target/hackmate-backend-0.0.1-SNAPSHOT.jar
+# Render will use CMD from Dockerfile
 ```
 
 ### **Root Directory**
@@ -77,6 +77,16 @@ SPRING_PROFILES_ACTIVE=production
 ## 📁 Required Files in Backend Directory
 
 Ensure these files exist in your `backend/` directory:
+
+- `pom.xml` - Maven configuration ✅
+- `Dockerfile` - Docker configuration for Render ✅
+- `.dockerignore` - Docker build optimization ✅
+- `mvnw` - Maven wrapper script ✅
+- `mvnw.cmd` - Maven wrapper for Windows ✅
+- `.mvn/wrapper/maven-wrapper.properties` ✅
+- `.mvn/wrapper/maven-wrapper.jar` ✅
+
+**Note**: All Docker files have been configured for Render deployment with dynamic port support and build optimization.
 
 ### **1. pom.xml** (Maven configuration)
 ```xml
@@ -207,11 +217,11 @@ git push origin main
 3. Connect your GitHub repository
 4. Configure:
    - **Name**: `hackmate-backend`
-   - **Language**: `Java`
+   - **Language**: `Docker`
    - **Branch**: `main`
    - **Root Directory**: `backend`
-   - **Build Command**: `./mvnw clean package -DskipTests`
-   - **Start Command**: `java -Dserver.port=$PORT -jar target/hackmate-backend-0.0.1-SNAPSHOT.jar`
+   - **Dockerfile Path**: `Dockerfile` (auto-detected)
+   - **Build & Start**: Handled automatically by Docker
 
 ### **3. Add Environment Variables**
 In the Render dashboard, go to your service → Environment tab and add all the environment variables listed above.
@@ -223,25 +233,33 @@ Click "Create Web Service" and wait for deployment to complete.
 
 ### **Common Issues**
 
-**Build Fails**
-- Check Java version in `pom.xml` matches Render's Java runtime
-- Ensure `mvnw` has execute permissions
-- Verify all dependencies are correctly specified
+**Docker Build Failures**
+- Ensure Dockerfile syntax is correct
+- Check if all required files are present in backend directory
+- Verify Maven wrapper files have correct permissions
+- Check Java version compatibility (using OpenJDK 17)
+- Ensure Docker build context includes all necessary files
 
 **Database Connection Issues**
 - Double-check database URL format
 - Ensure database credentials are correct
 - Verify database server allows connections from Render IPs
 
+**Runtime Issues**
+- Check environment variables are set correctly in Render dashboard
+- Verify database connection string format
+- Check application logs in Render dashboard
+- Ensure Docker container has sufficient memory (512MB recommended)
+
 **Port Issues**
-- Always use `$PORT` environment variable in start command
-- Don't hardcode port numbers
+- Dockerfile is configured to use `$PORT` environment variable
+- Render automatically sets `PORT` for Docker deployments
+- Application defaults to port 8080 if `PORT` is not set
 
 **Memory Issues**
-- Add JVM memory settings to start command:
-```bash
-java -Xmx512m -Dserver.port=$PORT -jar target/hackmate-backend-0.0.1-SNAPSHOT.jar
-```
+- Docker container memory limits are handled by Render
+- Monitor memory usage in Render dashboard
+- Consider upgrading to higher tier if memory issues persist
 
 ### **Logs**
 View logs in Render dashboard → Your Service → Logs tab

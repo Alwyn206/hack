@@ -28,11 +28,11 @@ COPY --from=build /app/target/hackmate-backend-0.0.1-SNAPSHOT.jar app.jar
 # Create logs directory
 RUN mkdir -p /app/logs
 
-# Expose port
-EXPOSE 8080
+# Expose port (Render will set PORT environment variable)
+EXPOSE $PORT
 
 # Set JVM options
 ENV JAVA_OPTS="-Xmx512m -Xms256m"
 
-# Run the application
-CMD ["java", "-jar", "app.jar"]
+# Run the application with dynamic port
+CMD ["java", "-Dserver.port=${PORT:-8080}", "-jar", "app.jar"]

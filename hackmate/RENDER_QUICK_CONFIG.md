@@ -2,18 +2,18 @@
 
 ## 🔧 Service Settings
 
-**Language:** `Java`  
-**Runtime:** `Java 17`  
+**Language:** `Docker`  
+**Dockerfile:** `backend/Dockerfile`  
 **Root Directory:** `backend`  
 
 **Build Command:**
 ```bash
-./mvnw clean package -DskipTests
+# Render will automatically build using Dockerfile
 ```
 
 **Start Command:**
 ```bash
-java -Dserver.port=$PORT -jar target/hackmate-backend-0.0.1-SNAPSHOT.jar
+# Render will use CMD from Dockerfile
 ```
 
 ## 🌍 Environment Variables (Copy & Paste)
@@ -48,14 +48,24 @@ SERVER_PORT=8080
 SPRING_PROFILES_ACTIVE=production
 ```
 
-## 📝 Quick Steps
+## 📋 Quick Steps
 
-1. **Create Web Service** on Render
-2. **Connect GitHub** repository
-3. **Set Root Directory** to `backend`
-4. **Copy Build & Start commands** from above
-5. **Add Environment Variables** from above
-6. **Deploy!**
+1. **Connect Repository** to Render
+2. **Select Service Type**: Web Service
+3. **Configure**:
+   - Language: Docker
+   - Root Directory: `backend`
+   - Dockerfile: Auto-detected
+   - Build & Start: Handled by Docker
+4. **Add Environment Variables** (see above)
+5. **Deploy** 🚀
+
+## 📁 Required Files (All Present ✅)
+
+- `Dockerfile` - Docker configuration
+- `.dockerignore` - Build optimization
+- `pom.xml` - Maven configuration
+- Maven wrapper files (`mvnw`, `mvnw.cmd`, `.mvn/`)
 
 ## 🗄️ Database Setup
 
